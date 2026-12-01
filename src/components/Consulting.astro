@@ -35,7 +35,7 @@ const engagements: Engagement[] = [
   },
   {
     client: 'Sigma Cranes & Hoists',
-    url: 'https://sigmacranes.com',
+    url: 'https://sigmacranes.com/',
     year: '2024',
     logo: sigmaLogo,
     role: 'Full-stack Engineer · freelance',
@@ -68,7 +68,18 @@ const engagements: Engagement[] = [
           </a>
           <span class="text-sm text-text-dim shrink-0">{e.year}</span>
         </div>
-        <h3 class="text-lg font-semibold mb-1">{e.client}</h3>
+        <h3 class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          {e.url ? (
+            <a href={e.url} target="_blank" rel="noopener" class="text-lg font-semibold hover:text-accent transition-colors">{e.client}</a>
+          ) : (
+            <span class="text-lg font-semibold">{e.client}</span>
+          )}
+          {e.url && (
+            <a href={e.url} target="_blank" rel="noopener" class="text-sm font-normal text-text-dim hover:text-accent transition-colors">
+              {new URL(e.url).hostname.replace(/^www\./, '')} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </h3>
         <p class="text-sm font-semibold text-accent mb-3">{e.role}</p>
         <p class="text-sm text-text-muted italic mb-4">{e.about}</p>
         <ul class="space-y-1.5 mb-5 flex-1">
