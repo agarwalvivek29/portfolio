@@ -4,6 +4,7 @@ import CompanyLogo from './CompanyLogo.astro';
 import asporaLogo from '../assets/logos/aspora.png';
 import finalroundLogo from '../assets/logos/finalround.png';
 import soundverseLogo from '../assets/logos/soundverse.png';
+import hellyeahLogo from '../assets/logos/hellyeah.png';
 
 interface Role {
   title: string;
@@ -16,6 +17,8 @@ interface Exp {
   url: string;
   period: string;
   logo?: ImageMetadata;
+  /** the company it became, shown as  A → B  with both logos and links */
+  becameCompany?: { name: string; url: string; logo?: ImageMetadata };
   roles: Role[];
 }
 
@@ -41,9 +44,10 @@ const experiences: Exp[] = [
     ],
   },
   {
-    company: 'FinalRound AI → Hellyeah AI',
+    company: 'FinalRound AI',
     url: 'https://finalroundai.com',
     logo: finalroundLogo,
+    becameCompany: { name: 'Hellyeah AI', url: 'https://www.hellyeahai.com', logo: hellyeahLogo },
     period: 'Sept 2025 – Apr 2026',
     roles: [
       {
@@ -165,13 +169,27 @@ const experiences: Exp[] = [
           <div>
             <!-- Company header -->
             <div class="flex items-center gap-3 mb-2">
-              <CompanyLogo name={exp.company} logo={exp.logo} />
+              <div class="flex items-center gap-1.5 shrink-0">
+                <CompanyLogo name={exp.company} logo={exp.logo} />
+                {exp.becameCompany && (
+                  <>
+                    <span class="text-text-dim text-sm" aria-hidden="true">→</span>
+                    <CompanyLogo name={exp.becameCompany.name} logo={exp.becameCompany.logo} />
+                  </>
+                )}
+              </div>
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
-              {exp.url ? (
-                <a href={exp.url} target="_blank" rel="noopener" class="text-lg font-semibold hover:text-accent transition-colors">{exp.company}</a>
-              ) : (
-                <h3 class="text-lg font-semibold">{exp.company}</h3>
-              )}
+              <h3 class="text-lg font-semibold">
+                {exp.url ? (
+                  <a href={exp.url} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{exp.company}</a>
+                ) : exp.company}
+                {exp.becameCompany && (
+                  <>
+                    <span class="text-text-dim font-normal"> → </span>
+                    <a href={exp.becameCompany.url} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{exp.becameCompany.name}</a>
+                  </>
+                )}
+              </h3>
               {exp.period && <span class="text-sm text-text-dim">{exp.period}</span>}
               </div>
             </div>
