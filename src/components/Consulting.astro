@@ -35,10 +35,10 @@ const engagements: Engagement[] = [
   },
   {
     client: 'Sigma Cranes & Hoists',
-    url: 'https://sigmacranes.com',
+    url: 'https://sigmacranes.com/',
     year: '2024',
     logo: sigmaLogo,
-    role: 'Full-stack Engineer · freelance',
+    role: 'Full-stack Engineer',
     about: 'A Bengaluru manufacturer of EOT cranes and hoists.',
     bullets: [
       'Built a spare-parts catalogue where customers explore parts in interactive 3D, switching between assembled and exploded views, to find the exact part they need',
@@ -52,7 +52,7 @@ const engagements: Engagement[] = [
 ---
 
 <section id="consulting" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto fade-in">
-  <h2 class="text-2xl sm:text-3xl font-bold mb-3">Consulting &amp; Freelance</h2>
+  <h2 class="text-2xl sm:text-3xl font-bold mb-3">Consulting</h2>
   <p class="text-text-muted mb-10 max-w-2xl">Products I've built for founders and companies, from the first commit to production.</p>
 
   <div class="grid gap-6 lg:grid-cols-2">
@@ -68,7 +68,13 @@ const engagements: Engagement[] = [
           </a>
           <span class="text-sm text-text-dim shrink-0">{e.year}</span>
         </div>
-        <h3 class="text-lg font-semibold mb-1">{e.client}</h3>
+        <h3 class="mb-1">
+          {e.url ? (
+            <a href={e.url} target="_blank" rel="noopener" class="text-lg font-semibold hover:text-accent transition-colors">{e.client}</a>
+          ) : (
+            <span class="text-lg font-semibold">{e.client}</span>
+          )}
+        </h3>
         <p class="text-sm font-semibold text-accent mb-3">{e.role}</p>
         <p class="text-sm text-text-muted italic mb-4">{e.about}</p>
         <ul class="space-y-1.5 mb-5 flex-1">
