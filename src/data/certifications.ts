@@ -33,11 +33,10 @@ export const KUBESTRONAUT: Cert[] = [
 export const OTHER_CERTS: Cert[] = [
   {
     code: 'ML',
-    name: 'Machine Learning Specialization',
-    issuer: 'DeepLearning.AI & Stanford University',
+    name: 'Supervised Machine Learning: Regression and Classification',
+    issuer: 'DeepLearning.AI & Stanford Online',
+    issued: '2023-08-14',
     logo: deeplearningAi,
-    // Points at the program page for now. Swap in your Coursera verification link
-    // (coursera.org/account/accomplishments/specialization/...) when you have it.
-    url: 'https://www.coursera.org/specializations/machine-learning-introduction',
+    url: 'https://www.coursera.org/account/accomplishments/verify/JBJ5BUAARURA',
   },
 ];
