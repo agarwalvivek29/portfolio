@@ -1,0 +1,90 @@
+---
+import type { ImageMetadata } from 'astro';
+import twintroLogo from '../assets/logos/twintro-wordmark.png';
+import sigmaLogo from '../assets/logos/sigma-cranes-wordmark.png';
+
+interface Engagement {
+  client: string;
+  url?: string;
+  year: string;
+  logo?: ImageMetadata;
+  role: string;
+  /** one line: who the client is */
+  about: string;
+  bullets: string[];
+  tech: string[];
+  links?: { label: string; href: string }[];
+}
+
+const engagements: Engagement[] = [
+  {
+    client: 'Twintro',
+    url: 'https://twintro.com',
+    year: '2026',
+    logo: twintroLogo,
+    role: 'Lead Engineer · built the platform with one other engineer',
+    about: 'An AI platform that turns a CV into a shareable profile page, then helps professionals and recruiters find the right people.',
+    bullets: [
+      'Designed and built the product end to end: web app, admin portal, API, background workers and the AI layer',
+      'Built the CV-to-profile pipeline: a document-extraction service plus AI agents that turn a résumé into a structured, evidence-based professional story',
+      'Built an AI networking concierge that matches people at events and in private communities, using two-stage LLM matching so it stays accurate as the number of members grows',
+      'Shipped a recruiter product: bulk CV uploads, talent sourcing ranked by AI, and downloadable fit reports for each candidate',
+      'Ran it all on a self-hosted Kubernetes (k3s) cluster: set up with Ansible, deployed through Argo CD with encrypted secrets, a highly available Postgres, and OpenTelemetry tracing',
+    ],
+    tech: ['TypeScript', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Redis / BullMQ', 'Mastra', 'k3s', 'Argo CD', 'Ansible', 'OpenTelemetry'],
+  },
+  {
+    client: 'Sigma Cranes & Hoists',
+    url: 'https://sigmacranes.com',
+    year: '2024',
+    logo: sigmaLogo,
+    role: 'Full-stack Engineer · freelance',
+    about: 'A Bengaluru manufacturer of EOT cranes and hoists.',
+    bullets: [
+      'Built a spare-parts catalogue where customers explore parts in interactive 3D, switching between assembled and exploded views, to find the exact part they need',
+      'Built the new company website: product catalogue, brochures, gallery and careers',
+      'Built an internal ERP that replaced paper records: purchase orders, work orders, sub-contracts, goods-received notes and job info sheets, with role-based access',
+    ],
+    tech: ['Next.js', 'React Three Fiber', 'Three.js', 'Prisma', 'PostgreSQL', 'Clerk'],
+    links: [{ label: 'See the 3D spares demo →', href: 'https://sigma-cranes-demo.vercel.app/spares' }],
+  },
+];
+---
+
+<section id="consulting" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto fade-in">
+  <h2 class="text-2xl sm:text-3xl font-bold mb-3">Consulting &amp; Freelance</h2>
+  <p class="text-text-muted mb-10 max-w-2xl">Products I've built for founders and companies, from the first commit to production.</p>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    {engagements.map((e) => (
+      <article class="flex flex-col rounded-xl border border-border bg-bg-card p-6 hover:border-border-hover transition-colors">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <a href={e.url} target="_blank" rel="noopener" class="block hover:opacity-80 transition-opacity" aria-label={e.client}>
+            {e.logo ? (
+              <img src={e.logo.src} alt={`${e.client} logo`} width={Math.round((e.logo.width / e.logo.height) * 40)} height="40" loading="lazy" class="h-10 w-auto max-w-[220px] object-contain" />
+            ) : (
+              <span class="text-lg font-semibold">{e.client}</span>
+            )}
+          </a>
+          <span class="text-sm text-text-dim shrink-0">{e.year}</span>
+        </div>
+        <h3 class="text-lg font-semibold mb-1">{e.client}</h3>
+        <p class="text-sm text-accent mb-3">{e.role}</p>
+        <p class="text-sm text-text-muted italic mb-4">{e.about}</p>
+        <ul class="space-y-1.5 mb-5 flex-1">
+          {e.bullets.map((b) => (
+            <li class="text-sm text-text-muted leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2 before:w-1.5 before:h-1.5 before:rounded-full before:bg-border-hover">
+              {b}
+            </li>
+          ))}
+        </ul>
+        <div class="flex flex-wrap gap-2">
+          {e.tech.map((t) => <span class="text-xs px-2 py-1 rounded-md bg-bg border border-border text-text-dim">{t}</span>)}
+        </div>
+        {e.links?.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener" class="mt-4 text-sm text-accent hover:underline self-start">{l.label}</a>
+        ))}
+      </article>
+    ))}
+  </div>
+</section>

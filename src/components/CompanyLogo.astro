@@ -1,0 +1,18 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  logo?: ImageMetadata;
+  size?: 'sm' | 'md';
+}
+const { name, logo, size = 'md' } = Astro.props;
+const box = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11';
+const initials = name.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+---
+
+{logo ? (
+  <img src={logo.src} alt={`${name} logo`} width="44" height="44" loading="lazy" class={`${box} shrink-0 rounded-lg object-cover border border-border-hover bg-white`} />
+) : (
+  <span aria-hidden="true" class={`${box} shrink-0 rounded-lg border border-border-hover bg-bg-card-hover text-text-dim text-xs font-semibold flex items-center justify-center`}>{initials}</span>
+)}

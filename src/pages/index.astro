@@ -3,21 +3,57 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Experience from '../components/Experience.astro';
+import Consulting from '../components/Consulting.astro';
 import Projects from '../components/Projects.astro';
+import LatestWriting from '../components/LatestWriting.astro';
 import Skills from '../components/Skills.astro';
 import Achievements from '../components/Achievements.astro';
 import Education from '../components/Education.astro';
 import Volunteering from '../components/Volunteering.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import profilePic from '../assets/profile/vivek.jpg';
+
+const site = Astro.site!.toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site}#person`,
+    name: 'Vivek Agarwal',
+    url: site,
+    image: new URL(profilePic.src, Astro.site).toString(),
+    jobTitle: 'DevOps Engineer',
+    worksFor: { '@type': 'Organization', name: 'Aspora', url: 'https://www.aspora.com' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology, Madras' },
+      { '@type': 'CollegeOrUniversity', name: 'Dayananda Sagar College of Engineering' },
+    ],
+    knowsAbout: ['Observability', 'Site Reliability Engineering', 'DevOps', 'Kubernetes', 'AWS', 'OpenTelemetry', 'eBPF', 'Terraform', 'Distributed systems', 'AI agents'],
+    sameAs: [
+      'https://github.com/agarwalvivek29',
+      'https://linkedin.com/in/agarwalvivek29',
+      'https://twitter.com/agarwalvivek29',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Vivek Agarwal',
+    url: site,
+    author: { '@id': `${site}#person` },
+  },
+];
 ---
 
-<Layout>
+<Layout type="profile" jsonLd={jsonLd}>
   <Navbar />
   <main>
     <Hero />
     <Experience />
+    <Consulting />
     <Projects />
+    <LatestWriting />
     <Skills />
     <Achievements />
     <Education />

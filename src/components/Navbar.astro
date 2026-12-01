@@ -1,19 +1,19 @@
 ---
 const links = [
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Consulting', href: '/#consulting' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Contact', href: '/#contact' },
   { label: 'Resume', href: '/resume.pdf', external: true },
 ];
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
+<nav aria-label="Main" class="fixed top-0 left-0 right-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
-      <a href="/" class="text-lg font-semibold text-text hover:text-accent transition-colors">VA</a>
+      <a href="/" class="text-lg font-semibold text-text hover:text-accent transition-colors" aria-label="Vivek Agarwal — home">VA</a>
 
       <!-- Desktop nav -->
       <div class="hidden md:flex items-center gap-8">

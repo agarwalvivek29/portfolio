@@ -1,17 +1,58 @@
 ---
-const experiences = [
+import type { ImageMetadata } from 'astro';
+import CompanyLogo from './CompanyLogo.astro';
+import asporaLogo from '../assets/logos/aspora.png';
+import finalroundLogo from '../assets/logos/finalround.png';
+import soundverseLogo from '../assets/logos/soundverse.png';
+
+interface Role {
+  title: string;
+  period?: string;
+  bullets: string[];
+  links?: { label: string; href: string }[];
+}
+interface Exp {
+  company: string;
+  url: string;
+  period: string;
+  logo?: ImageMetadata;
+  roles: Role[];
+}
+
+// Embeddings Corporation and Sigma Cranes are commented out below on purpose:
+// short stints not shown for now. Sigma Cranes lives under Consulting instead.
+const experiences: Exp[] = [
   {
-    company: 'FinalRoundAI',
+    company: 'Aspora',
+    url: 'https://www.aspora.com',
+    logo: asporaLogo,
+    period: 'Apr 2026 – Present',
+    roles: [
+      {
+        title: 'DevOps Engineer',
+        bullets: [
+          'Led the migration from managed Datadog to a self-hosted observability stack that scales with us and cuts observability cost by ~70% — hand-picked VictoriaMetrics, Quickwit, Tempo, Odigos, Vector and Grafana',
+          'Built an SRE agent system that automatically resolves ~30% of on-call issues with an accurate root cause, and answers internal customer-support queries that used to need a developer',
+          'Owned the standardisation of central networking on AWS Transit Gateway and Network Firewall',
+          'Built pre-emptive scaling that absorbs traffic spikes of up to 10× driven by FX-rate moves and marketing campaigns',
+        ],
+        links: [{ label: 'Read the observability series →', href: '/blog/series/aspora-observability-stack/' }],
+      },
+    ],
+  },
+  {
+    company: 'FinalRound AI → Hellyeah AI',
     url: 'https://finalroundai.com',
-    period: 'Sept 2025 – Present',
+    logo: finalroundLogo,
+    period: 'Sept 2025 – Apr 2026',
     roles: [
       {
         title: 'Infrastructure & AI Engineer',
         bullets: [
-          'Architected distributed multi-agent system for Hellyeah AI using Agno orchestration and LangFuse for LLM observability',
-          'Built RAG pipelines for async evaluations powering AI-driven interview feedback',
-          'Created MCP-based integrations for agentic control on Google & Meta Ads',
-          'Managed GitOps (Argo CD) deployments with hybrid observability (Datadog + LGTM)',
+          'Architected distributed multi-agent system for Hellyeah AI using Agno orchestration and LangFuse for LLM observability and evaluations',
+          'Built MCP-based integrations to run Google & Meta ad campaigns end to end from WhatsApp',
+          'Migrated deployment pipelines from Helm to Argo CD (GitOps), standardising declarative delivery across services and improving deployment reliability',
+          'Operated a hybrid observability stack (Datadog + Grafana, Loki, Tempo, Mimir) for monitoring, tracing and log aggregation across all services',
         ],
       },
     ],
@@ -34,12 +75,12 @@ const experiences = [
   {
     company: 'Aspora (Vance)',
     url: 'https://vance.tech',
+    logo: asporaLogo,
     period: 'Apr – Sept 2025',
     roles: [
       {
         title: 'DevOps Engineer',
         bullets: [
-          'Designed observability infrastructure for 25+ services (queues, databases, APM, logs)',
           'Architected Airflow-orchestrated ETL workflows to Redshift',
           'Implemented Debezium-based CDC system for real-time order processing',
           'Zero-downtime service migrations with Terraform and Terragrunt',
@@ -47,24 +88,25 @@ const experiences = [
       },
     ],
   },
-  {
-    company: 'Embeddings Corporation',
-    url: 'https://embeddings.co',
-    period: 'Mar – Apr 2025',
-    roles: [
-      {
-        title: 'Software Engineer',
-        bullets: [
-          'Built search-based evaluations using OpenSearch, embedding models, and vector databases for semantic retrieval',
-          'Worked on LLM and RAG architectures for document Q&A and knowledge retrieval systems',
-          'Designed evaluation pipelines to benchmark retrieval accuracy and relevance across different embedding strategies',
-        ],
-      },
-    ],
-  },
+  // {
+  //   company: 'Embeddings Corporation',
+  //   url: 'https://embeddings.co',
+  //   period: 'Mar – Apr 2025',
+  //   roles: [
+  //     {
+  //       title: 'Software Engineer',
+  //       bullets: [
+  //         'Built search-based evaluations using OpenSearch, embedding models, and vector databases for semantic retrieval',
+  //         'Worked on LLM and RAG architectures for document Q&A and knowledge retrieval systems',
+  //         'Designed evaluation pipelines to benchmark retrieval accuracy and relevance across different embedding strategies',
+  //       ],
+  //     },
+  //   ],
+  // },
   {
     company: 'Soundverse AI',
     url: 'https://soundverse.ai',
+    logo: soundverseLogo,
     period: 'Mar 2024 – Mar 2025',
     roles: [
       {
@@ -99,21 +141,21 @@ const experiences = [
       },
     ],
   },
-  {
-    company: 'Sigma Cranes & Hoists',
-    url: 'https://sigmacranes.com',
-    period: 'Jun – Aug 2024',
-    roles: [
-      {
-        title: 'Full Stack Engineer (Freelance)',
-        bullets: [
-          'Built an interactive 3D spares purchasing platform for complex industrial crane and hoist machinery, enabling visual part identification and ordering',
-          'Developed an internal ERP system to digitize decades of legacy paper records and automate procurement, inventory, and workflow management',
-          'Integrated product catalogs with 3D model viewers so customers could explore machinery components before purchase',
-        ],
-      },
-    ],
-  },
+  // {
+  //   company: 'Sigma Cranes & Hoists',
+  //   url: 'https://sigmacranes.com',
+  //   period: 'Jun – Aug 2024',
+  //   roles: [
+  //     {
+  //       title: 'Full Stack Engineer (Freelance)',
+  //       bullets: [
+  //         'Built an interactive 3D spares purchasing platform for complex industrial crane and hoist machinery, enabling visual part identification and ordering',
+  //         'Developed an internal ERP system to digitize decades of legacy paper records and automate procurement, inventory, and workflow management',
+  //         'Integrated product catalogs with 3D model viewers so customers could explore machinery components before purchase',
+  //       ],
+  //     },
+  //   ],
+  // },
 ];
 ---
 
@@ -131,13 +173,16 @@ const experiences = [
 
           <div>
             <!-- Company header -->
-            <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 mb-1">
+            <div class="flex items-center gap-3 mb-2">
+              <CompanyLogo name={exp.company} logo={exp.logo} />
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
               {exp.url ? (
                 <a href={exp.url} target="_blank" rel="noopener" class="text-lg font-semibold hover:text-accent transition-colors">{exp.company}</a>
               ) : (
                 <h3 class="text-lg font-semibold">{exp.company}</h3>
               )}
               {exp.period && <span class="text-sm text-text-dim">{exp.period}</span>}
+              </div>
             </div>
 
             {/* Single role — render inline */}
@@ -151,6 +196,9 @@ const experiences = [
                     </li>
                   ))}
                 </ul>
+                {exp.roles[0].links?.map((l) => (
+                  <a href={l.href} class="inline-block mt-3 text-sm text-accent hover:underline">{l.label}</a>
+                ))}
               </div>
             )}
 
