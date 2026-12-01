@@ -190,7 +190,7 @@ const experiences: Exp[] = [
             {/* Single role — render inline */}
             {exp.roles.length === 1 && (
               <div>
-                <p class="text-sm text-text-muted mb-3">{exp.roles[0].title}</p>
+                <p class="text-sm font-semibold text-text mb-3">{exp.roles[0].title}</p>
                 <ul class="space-y-1.5">
                   {exp.roles[0].bullets.map((bullet) => (
                     <li class="text-sm text-text-muted leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2 before:w-1.5 before:h-1.5 before:rounded-full before:bg-border">
@@ -212,7 +212,7 @@ const experiences: Exp[] = [
                     <!-- Sub-timeline dot -->
                     <div class="absolute -left-5 top-1 w-2 h-2 rounded-full bg-border-hover -translate-x-1/2"></div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 mb-1">
-                      <p class="text-sm font-medium text-text">{role.title}</p>
+                      <p class="text-sm font-semibold text-text">{role.title}</p>
                       {role.period && <span class="text-xs text-text-dim">{role.period}</span>}
                     </div>
                     <ul class="space-y-1.5 mt-2">
