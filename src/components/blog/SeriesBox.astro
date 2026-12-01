@@ -1,0 +1,32 @@
+---
+import { postUrl, type ResolvedSeries } from '../../lib/blog';
+
+interface Props {
+  series: ResolvedSeries;
+  current?: number;
+}
+const { series, current } = Astro.props;
+---
+
+<details class="series-box mb-10 rounded-xl border border-border-hover bg-bg-card px-5 py-4" open>
+  <summary class="cursor-pointer flex items-baseline justify-between gap-3">
+    <span class="text-sm font-semibold text-text">
+      Series · <a href={series.url} class="hover:text-accent transition-colors">{series.title}</a>
+    </span>
+    <span class="text-xs text-text-dim shrink-0">{series.published} of {series.parts.length} published</span>
+  </summary>
+  <ol class="mt-4 space-y-2 text-sm">
+    {series.resolvedParts.map((p) => (
+      <li class="flex gap-3">
+        <span class={`w-5 shrink-0 tabular-nums ${p.part === current ? 'text-accent font-semibold' : 'text-text-dim'}`}>{p.part}.</span>
+        {p.part === current ? (
+          <span class="text-text font-semibold" aria-current="page">{p.title} <span class="text-xs font-normal text-accent">← you are here</span></span>
+        ) : p.post ? (
+          <a href={postUrl(p.post)} class="text-text-muted hover:text-accent transition-colors">{p.title}</a>
+        ) : (
+          <span class="text-text-dim">{p.title} <span class="text-xs">· coming soon</span></span>
+        )}
+      </li>
+    ))}
+  </ol>
+</details>

@@ -1,10 +1,10 @@
 ---
-layout: ../../layouts/BlogPost.astro
 title: "Your Prod Has DR. Your Pipeline Doesn't."
 subtitle: "A hotfix, a GitHub outage, and a second pipeline that ships it anyway."
 description: "Self-hosted runners don't save you when GitHub Actions' scheduler goes down. How we use Tekton, the open-source pipeline engine, as a DR path for releases, the three things that bit us, and a 10-question scorecard for your own pipeline."
 author: "Vivek Agarwal"
 date: "2026-10-01"
+tags: ["ci-cd", "disaster-recovery", "github-actions", "tekton", "kubernetes"]
 ---
 It's 2 p.m. on a weekday and payments are failing for some of your users. Your team finds the bug in twenty minutes, writes a three-line fix, gets it reviewed and merges it.
 

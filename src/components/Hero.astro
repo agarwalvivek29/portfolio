@@ -6,18 +6,18 @@ import profilePic from '../assets/profile/vivek.jpg';
   <div class="flex flex-col items-center text-center gap-6">
     <!-- Profile photo -->
     <div class="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full bg-bg-card border-2 border-border overflow-hidden">
-      <img src={profilePic.src} alt="Vivek Agarwal" class="w-full h-full object-cover" />
+      <img src={profilePic.src} alt="Portrait of Vivek Agarwal" width="256" height="256" fetchpriority="high" class="w-full h-full object-cover" />
     </div>
 
     <!-- Name & Title -->
     <div>
       <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Vivek Agarwal</h1>
-      <p class="mt-2 text-lg sm:text-xl text-text-muted">Infrastructure & AI Engineer @ <span class="text-text">FinalRoundAI</span></p>
+      <p class="mt-2 text-lg sm:text-xl text-text-muted">DevOps Engineer @ <a href="https://www.aspora.com" target="_blank" rel="noopener" class="text-text hover:text-accent transition-colors">Aspora</a></p>
     </div>
 
     <!-- Status line -->
     <p class="text-text-dim max-w-lg text-sm sm:text-base">
-      Currently exploring startups, fintech, distributed systems, and tracing & observability.
+      Building self-hosted observability, SRE agents and cloud infrastructure for a cross-border fintech. Into eBPF, distributed systems and startups.
     </p>
 
     <!-- Social icons -->

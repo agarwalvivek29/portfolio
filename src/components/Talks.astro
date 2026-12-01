@@ -1,0 +1,52 @@
+---
+import { TALKS } from '../data/talks';
+
+const sorted = [...TALKS].sort((a, b) => b.date.localeCompare(a.date));
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+{sorted.length > 0 && (
+  <section id="talks" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto fade-in">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-10">Talks</h2>
+    <div class="grid gap-6">
+      {sorted.map((t) => (
+        <article class="group relative grid md:grid-cols-[minmax(0,22rem)_1fr] gap-6 rounded-xl border border-border bg-bg-card p-4 sm:p-5 hover:border-border-hover transition-colors">
+          {t.thumbnail && (
+            <div class="relative overflow-hidden rounded-lg aspect-video bg-bg">
+              <img src={t.thumbnail.src} alt={`${t.event}: ${t.title}`} width="960" height="540" loading="lazy" class="w-full h-full object-cover transition-transform group-hover:scale-[1.02]" />
+              <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span class="w-14 h-14 rounded-full bg-black/70 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </span>
+            </div>
+          )}
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-3">
+              <span class="talk-status px-2 py-0.5 rounded-md bg-accent/15 text-accent font-medium" data-date={t.date}>Upcoming</span>
+              <time datetime={t.date} class="text-text-dim">{fmt(t.date)}</time>
+              <span class="text-text-dim">·</span>
+              <span class="text-text-dim">{t.format}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold leading-snug mb-1">
+              <a href={t.url} target="_blank" rel="noopener" class="after:absolute after:inset-0 group-hover:text-accent transition-colors">{t.title}</a>
+            </h3>
+            <p class="text-sm text-text-muted mb-3">{t.event}</p>
+            <p class="text-sm text-text-muted leading-relaxed">{t.abstract}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<script>
+  // The site is static, so flip "Upcoming" to "Recording" in the browser once the date passes.
+  document.querySelectorAll<HTMLElement>('.talk-status').forEach((el) => {
+    if (new Date(el.dataset.date ?? '') < new Date()) {
+      el.textContent = 'Recording';
+      el.classList.remove('bg-accent/15', 'text-accent');
+      el.classList.add('bg-bg', 'text-text-muted', 'border', 'border-border-hover');
+    }
+  });
+</script>

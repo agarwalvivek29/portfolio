@@ -1,0 +1,23 @@
+---
+import type { ResolvedSeries } from '../../lib/blog';
+
+interface Props {
+  series: ResolvedSeries;
+}
+const { series } = Astro.props;
+const pct = Math.round((series.published / series.parts.length) * 100);
+---
+
+<article class="group relative rounded-xl border border-border-hover bg-gradient-to-br from-bg-card to-bg p-6 hover:border-accent transition-colors">
+  <p class="text-xs font-medium uppercase tracking-wider text-accent mb-2">Series · {series.parts.length} parts</p>
+  <h3 class="text-xl font-semibold mb-2">
+    <a href={series.url} class="after:absolute after:inset-0 group-hover:text-accent transition-colors">{series.title}</a>
+  </h3>
+  <p class="text-sm text-text-muted leading-relaxed mb-5">{series.description}</p>
+  <div class="flex items-center gap-3 text-xs text-text-dim">
+    <div class="h-1.5 flex-1 rounded-full bg-border overflow-hidden" aria-hidden="true">
+      <div class="h-full bg-accent" style={`width:${pct}%`}></div>
+    </div>
+    <span class="shrink-0">{series.published} of {series.parts.length} published</span>
+  </div>
+</article>

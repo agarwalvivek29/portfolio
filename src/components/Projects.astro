@@ -4,10 +4,26 @@ import ProjectCard from './ProjectCard.astro';
 const projects = [
   {
     title: 'VibeFlow',
-    description: 'Open-source macOS voice-to-text app. Fully offline speech recognition with AI text cleanup via on-device Whisper and Qwen models.',
+    badge: 'Open source · macOS',
+    description: 'Offline voice-to-text for macOS. Hold a hotkey, speak, and get polished text in any app — on-device Whisper transcription and Qwen cleanup, nothing leaves your Mac.',
     tech: ['Swift', 'SwiftUI', 'WhisperKit', 'MLX', 'CoreAudio'],
     href: 'https://vibeflow.agarwalvivek.com',
+    github: 'https://github.com/agarwalvivek29/VibeFlow',
     // projectPage: '/projects/vibeflow',
+  },
+  {
+    title: 'Afterbeep',
+    badge: 'Open source · Android',
+    description: 'On-device voicemail for Android — the iPhone feature Android never got. Answers missed calls, plays your greeting into the call and records the caller. No carrier, no cloud, no root.',
+    tech: ['Kotlin', 'Java', 'Jetpack Compose', 'Android 13+', 'Wireless ADB'],
+    href: 'https://github.com/agarwalvivek29/afterbeep',
+  },
+  {
+    title: 'DrinkNDine',
+    badge: 'Failed startup · now open source',
+    description: 'Multi-tenant QR ordering platform for restaurants: scan, order and track in real time, with kitchen, server and manager dashboards. My startup that didn’t make it — the code is now open for anyone to use.',
+    tech: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'SSE', 'Razorpay'],
+    href: 'https://github.com/agarwalvivek29/drinkndine',
   },
   {
     title: 'SkillBridge',
