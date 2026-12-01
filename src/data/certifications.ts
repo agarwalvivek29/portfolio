@@ -2,6 +2,7 @@ import cka from '../assets/certs/cka.png';
 import ckad from '../assets/certs/ckad.png';
 import kcna from '../assets/certs/kcna.png';
 import kcsa from '../assets/certs/kcsa.png';
+import deeplearningAi from '../assets/certs/deeplearning-ai.png';
 import type { ImageMetadata } from 'astro';
 
 export const CREDLY_PROFILE = 'https://www.credly.com/users/agarwalvivek29';
@@ -15,6 +16,8 @@ export interface Cert {
   /** public verification link */
   url?: string;
   badge?: ImageMetadata;
+  /** small square issuer logo, used for non-Kubernetes certs */
+  logo?: ImageMetadata;
 }
 
 // The five certifications that make up CNCF Kubestronaut.
@@ -28,5 +31,13 @@ export const KUBESTRONAUT: Cert[] = [
 ];
 
 export const OTHER_CERTS: Cert[] = [
-  { code: 'ML', name: 'Machine Learning Specialization', issuer: 'DeepLearning.AI & Stanford University' },
+  {
+    code: 'ML',
+    name: 'Machine Learning Specialization',
+    issuer: 'DeepLearning.AI & Stanford University',
+    logo: deeplearningAi,
+    // Points at the program page for now. Swap in your Coursera verification link
+    // (coursera.org/account/accomplishments/specialization/...) when you have it.
+    url: 'https://www.coursera.org/specializations/machine-learning-introduction',
+  },
 ];
