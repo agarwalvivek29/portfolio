@@ -50,7 +50,7 @@ const jsonLd = {
     <section aria-labelledby="posts-heading">
       <h2 id="posts-heading" class="text-sm font-semibold uppercase tracking-wider text-text-dim mb-5">All posts</h2>
       <div class="grid gap-5">
-        {posts.map((p) => <PostCard post={p} series={getSeries(p.data.series, posts)} />)}
+        {posts.map((p) => <PostCard wide post={p} series={getSeries(p.data.series, posts)} />)}
       </div>
     </section>
   </main>

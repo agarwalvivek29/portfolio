@@ -5,7 +5,18 @@ export type Post = CollectionEntry<'blog'>;
 
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  // Newest first. A series stays together in reading order, placed by its latest part.
+  const latest = new Map<string, number>();
+  for (const { data } of posts) {
+    if (data.series) latest.set(data.series, Math.max(latest.get(data.series) ?? 0, data.date.valueOf()));
+  }
+  const sortDate = ({ data }: Post) => (data.series && latest.get(data.series)) || data.date.valueOf();
+  return posts.sort(
+    (a, b) =>
+      sortDate(b) - sortDate(a) ||
+      (a.data.series ?? '').localeCompare(b.data.series ?? '') ||
+      (a.data.seriesPart ?? 0) - (b.data.seriesPart ?? 0),
+  );
 }
 
 export const postUrl = (post: Post) => `/blog/${post.id}/`;

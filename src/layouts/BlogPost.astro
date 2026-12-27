@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -13,8 +14,9 @@ interface Props {
 }
 
 const { post, minutes, headings, series } = Astro.props;
-const { title, subtitle, description, author, date, updated, tags, seriesPart } = post.data;
+const { title, subtitle, description, author, date, updated, tags, seriesPart, cover, medium, mediumDate } = post.data;
 const url = new URL(postUrl(post), Astro.site).toString();
+const image = cover?.src ?? '/og-default.png';
 const toc = headings.filter((h) => h.depth === 2);
 
 const prev = series?.resolvedParts.find((p) => p.part === (seriesPart ?? 0) - 1 && p.post);
@@ -32,7 +34,7 @@ const jsonLd = [
     publisher: { '@type': 'Person', name: 'Vivek Agarwal', url: Astro.site?.toString() },
     mainEntityOfPage: url,
     url,
-    image: new URL('/og-default.png', Astro.site).toString(),
+    image: new URL(image, Astro.site).toString(),
     keywords: tags.join(', '),
     timeRequired: `PT${minutes}M`,
     ...(series && {
@@ -61,6 +63,8 @@ const jsonLd = [
   title={`${title} — Vivek Agarwal`}
   description={description}
   type="article"
+  image={image}
+  imageAlt={title}
   publishedTime={date}
   modifiedTime={updated}
   tags={tags}
@@ -93,6 +97,7 @@ const jsonLd = [
         <p class="text-sm text-text-dim">
           {author} · <time datetime={date.toISOString()}>{formatDate(date)}</time> · {minutes} min read
           {updated && <> · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
+          {medium && <span class="medium-link" data-from={mediumDate?.toISOString()} hidden={!!mediumDate}> · <a href={medium} target="_blank" rel="noopener" class="hover:text-accent transition-colors underline underline-offset-2">Also on Medium</a></span>}
         </p>
         {tags.length > 0 && (
           <ul class="flex flex-wrap gap-2 mt-4">
@@ -100,6 +105,8 @@ const jsonLd = [
           </ul>
         )}
       </header>
+
+      {cover && <Image src={cover} alt="" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 44rem, 100vw" loading="eager" fetchpriority="high" class="block w-full h-auto rounded-xl mb-10" />}
 
       {series && <SeriesBox series={series} current={seriesPart} />}
 
@@ -182,6 +189,19 @@ const jsonLd = [
     }
   });
 
+  // Reveal the Medium link once the post is live there
+  const mediumLink = document.querySelector<HTMLElement>('.medium-link[data-from]');
+  if (mediumLink && Date.parse(mediumLink.dataset.from!) <= Date.now()) mediumLink.hidden = false;
+
+  // Markdown images are diagrams or screenshots: same frame and full-screen viewer
+  document.querySelectorAll<HTMLElement>('.post p:has(> img:only-child)').forEach((p) => {
+    const div = document.createElement('div');
+    div.className = 'figure';
+    div.append(...p.childNodes);
+    p.replaceWith(div);
+    enhanceDiagram(div);
+  });
+
   // Checklists: make them tickable and show a running score
   document.querySelectorAll<HTMLUListElement>('.post ul.contains-task-list').forEach((list) => {
     const boxes = Array.from(list.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
@@ -239,6 +259,8 @@ const jsonLd = [
   /* Diagrams break out of the text column (up to ~1100px) so they read bigger. */
   .post .mermaid { position: relative; display: flex; justify-content: center; align-items: center; padding: 1.5rem; border: 1px solid var(--color-border-hover); border-radius: 0.75rem; background: var(--color-bg-card); overflow: hidden;
     width: min(calc(100vw - 2rem), 70rem); left: 50%; transform: translateX(-50%); margin-top: 2rem; margin-bottom: 2rem; }
+  .post img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
+  .post .figure { position: relative; width: min(calc(100vw - 2rem), 60rem); left: 50%; transform: translateX(-50%); margin-top: 2rem; margin-bottom: 2rem; padding: 0.75rem; border: 1px solid var(--color-border-hover); border-radius: 0.75rem; background: var(--color-bg-card); }
   .post .dv-zoomable { cursor: zoom-in; transition: border-color .15s; padding-top: 2.75rem; }
   .post .dv-zoomable:hover, .post .dv-zoomable:focus-visible { border-color: var(--color-accent); outline: none; }
   .dv-badge { position: absolute; top: .6rem; right: .6rem; display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; line-height: 1; padding: .4rem .6rem; border-radius: .45rem; color: var(--color-text-muted); background: var(--color-bg); border: 1px solid var(--color-border-hover); opacity: .75; transition: opacity .15s, color .15s; pointer-events: none; }
@@ -250,7 +272,8 @@ const jsonLd = [
   .dv-stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
   .dv-stage.dv-grabbing { cursor: grabbing; }
   .dv-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
-  .dv-canvas svg { display: block; max-width: none !important; }
+  .dv-canvas svg, .dv-canvas img { display: block; max-width: none !important; }
+  .dv-canvas img { pointer-events: none; }
   .dv-toolbar { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .25rem; padding: .35rem; border-radius: .75rem; background: var(--color-bg-card); border: 1px solid var(--color-border-hover); box-shadow: 0 8px 30px rgba(0,0,0,.5); }
   .dv-toolbar button { min-width: 2.5rem; height: 2.5rem; padding: 0 .6rem; border-radius: .5rem; color: var(--color-text); font-size: 1.1rem; }
   .dv-toolbar button:hover, .dv-toolbar button:focus-visible { background: var(--color-bg-card-hover); outline: none; }
