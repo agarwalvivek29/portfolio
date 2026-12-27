@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
@@ -60,10 +61,13 @@ const jsonLd = {
         <li class="pl-8 relative">
           <span class={`absolute -left-3 top-0 w-6 h-6 rounded-full text-xs flex items-center justify-center border ${p.post ? 'bg-accent border-accent text-white' : 'bg-bg border-border-hover text-text-dim'}`}>{p.part}</span>
           {p.post ? (
-            <a href={postUrl(p.post)} class="group block">
+            <a href={postUrl(p.post)} class="group block sm:flex sm:gap-5">
+              {p.post.data.cover && <Image src={p.post.data.cover} alt="" widths={[400, 800]} sizes="(min-width: 640px) 13rem, 100vw" class="block w-full h-auto rounded-lg border border-border-hover mb-3 sm:mb-0 sm:w-52 sm:self-start shrink-0" />}
+              <div>
               <h2 class="text-lg font-semibold text-text group-hover:text-accent transition-colors">{p.title}</h2>
               <p class="text-sm text-text-muted mt-1">{p.post.data.description}</p>
               <p class="text-xs text-text-dim mt-2">{formatDate(p.post.data.date)} · {readingMinutes(p.post.body)} min read</p>
+              </div>
             </a>
           ) : (
             <div>

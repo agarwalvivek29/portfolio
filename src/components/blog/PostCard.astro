@@ -1,15 +1,24 @@
 ---
+import { Image } from 'astro:assets';
 import { formatDate, postUrl, readingMinutes, type Post, type ResolvedSeries } from '../../lib/blog';
 
 interface Props {
   post: Post;
   series?: ResolvedSeries;
+  /** cover beside the text instead of above it */
+  wide?: boolean;
 }
-const { post, series } = Astro.props;
-const { title, description, date, tags, seriesPart } = post.data;
+const { post, series, wide = false } = Astro.props;
+const { title, description, date, tags, seriesPart, cover } = post.data;
 ---
 
-<article class="group relative rounded-xl border border-border bg-bg-card p-6 hover:border-border-hover transition-all hover:-translate-y-0.5">
+<article class:list={['group relative rounded-xl border border-border bg-bg-card overflow-hidden hover:border-border-hover transition-all hover:-translate-y-0.5', wide && 'sm:flex']}>
+  {cover && (
+    <div class:list={['shrink-0', wide && 'sm:w-72 sm:self-center sm:pl-6']}>
+      <Image src={cover} alt="" widths={[480, 800]} sizes={wide ? '(min-width: 640px) 18rem, 100vw' : '(min-width: 768px) 24rem, 100vw'} class:list={['block w-full h-auto', wide && 'sm:rounded-lg']} />
+    </div>
+  )}
+  <div class="p-6 min-w-0">
   {series && (
     <p class="text-xs font-medium text-accent mb-2">{series.title} · Part {seriesPart}</p>
   )}
@@ -22,5 +31,6 @@ const { title, description, date, tags, seriesPart } = post.data;
     <span>·</span>
     <span>{readingMinutes(post.body)} min read</span>
     {tags.slice(0, 3).map((t) => <span class="px-2 py-0.5 rounded-md bg-bg border border-border">#{t}</span>)}
+  </div>
   </div>
 </article>

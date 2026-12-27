@@ -13,7 +13,7 @@ export const SERIES: SeriesDef[] = [
     slug: 'aspora-observability-stack',
     title: 'The Aspora Observability Stack',
     description:
-      'How a regulated, multi-country fintech chose, built and runs its own metrics, logs and traces — from ~$35K a month to ~$13K, with no trace sampling, run by one engineer.',
+      'These posts are long and detailed, on purpose. I grew most as an engineer by looking inside tools, not just deploying them. Nine parts on how we chose, tested and run observability at a mid-sized startup, what we got wrong, and how it saves us over $250K a year. I hope it helps you make better decisions. Cheers!',
     parts: [
       { part: 1, title: 'Why we self-host observability', blurb: 'Buy vs own, our constraints, the 7 criteria and the two-front migration.' },
       { part: 2, title: 'Why we chose VictoriaMetrics', blurb: 'Thanos vs Mimir vs VictoriaMetrics, by workload.' },
