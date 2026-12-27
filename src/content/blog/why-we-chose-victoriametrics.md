@@ -3,8 +3,7 @@ title: "Why we chose VictoriaMetrics"
 subtitle: "Thanos, Mimir and VictoriaMetrics are all good. Here's how we chose, and what we got wrong first."
 description: "How we picked a metrics store: Thanos, Mimir and VictoriaMetrics compared by workload, how we run VictoriaMetrics in cluster mode, and how its storage engine works inside."
 author: "Vivek Agarwal"
-date: "2026-12-01"
-updated: "2026-12-28"
+date: "2026-12-27"
 tags: ["observability", "victoriametrics", "prometheus", "metrics", "sre"]
 series: "aspora-observability-stack"
 seriesPart: 2

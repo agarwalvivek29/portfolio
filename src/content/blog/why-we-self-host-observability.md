@@ -3,8 +3,7 @@ title: "Why we self-host observability"
 subtitle: "How we brought metrics, logs and traces in-house, and went from around $35K a month to around $13K."
 description: "Why Aspora, a multi-country fintech, moved off Datadog and CloudWatch to a self-hosted observability stack: data residency, no trace sampling, cost, and the seven criteria we judged every tool against."
 author: "Vivek Agarwal"
-date: "2026-12-01"
-updated: "2026-12-28"
+date: "2026-12-26"
 tags: ["observability", "opentelemetry", "datadog", "self-hosting", "sre"]
 series: "aspora-observability-stack"
 seriesPart: 1
