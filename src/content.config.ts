@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     subtitle: z.string().optional(),
     description: z.string(),
@@ -14,6 +14,12 @@ const blog = defineCollection({
     // slug of an entry in src/data/series.ts
     series: z.string().optional(),
     seriesPart: z.number().int().positive().optional(),
+    // social preview image
+    cover: image().optional(),
+    // the same post on Medium
+    medium: z.string().url().optional(),
+    // when it goes live there; the link stays hidden until then
+    mediumDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
 });

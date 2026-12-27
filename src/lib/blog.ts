@@ -5,7 +5,10 @@ export type Post = CollectionEntry<'blog'>;
 
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  // newest first; parts of a series published on the same day stay in reading order
+  return posts.sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf() || (a.data.seriesPart ?? 0) - (b.data.seriesPart ?? 0),
+  );
 }
 
 export const postUrl = (post: Post) => `/blog/${post.id}/`;

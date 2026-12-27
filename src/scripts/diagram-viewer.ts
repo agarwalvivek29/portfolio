@@ -1,4 +1,4 @@
-// Click-to-expand viewer for rendered diagrams: full-screen, with wheel / pinch
+// Click-to-expand viewer for rendered diagrams and images: full-screen, with wheel / pinch
 // zoom, drag to pan, buttons and keyboard shortcuts. No dependencies.
 
 const MIN = 0.2;
@@ -26,17 +26,19 @@ function buildOverlay() {
   return el;
 }
 
-export function openDiagram(svgSource: SVGSVGElement, trigger?: HTMLElement) {
+export function openDiagram(source: SVGSVGElement | HTMLImageElement, trigger?: HTMLElement) {
   overlay ??= buildOverlay();
   const ov = overlay;
   const stage = ov.querySelector<HTMLDivElement>('.dv-stage')!;
   const canvas = ov.querySelector<HTMLDivElement>('.dv-canvas')!;
   const pct = ov.querySelector<HTMLButtonElement>('.dv-pct')!;
 
-  const svg = svgSource.cloneNode(true) as SVGSVGElement;
-  const vb = svgSource.viewBox.baseVal;
-  const natW = vb?.width || svgSource.getBoundingClientRect().width;
-  const natH = vb?.height || svgSource.getBoundingClientRect().height;
+  const svg = source.cloneNode(true) as SVGSVGElement | HTMLImageElement;
+  const [vw, vh] = source instanceof HTMLImageElement
+    ? [source.naturalWidth, source.naturalHeight]
+    : [source.viewBox.baseVal?.width, source.viewBox.baseVal?.height];
+  const natW = vw || source.getBoundingClientRect().width;
+  const natH = vh || source.getBoundingClientRect().height;
   svg.removeAttribute('style');
   svg.setAttribute('width', String(natW));
   svg.setAttribute('height', String(natH));
@@ -155,20 +157,22 @@ export function openDiagram(svgSource: SVGSVGElement, trigger?: HTMLElement) {
 
 /** Make a rendered diagram container bigger inline and clickable. */
 export function enhanceDiagram(container: HTMLElement) {
-  const svg = container.querySelector('svg');
+  const svg = container.querySelector<SVGSVGElement | HTMLImageElement>('svg, img');
   if (!svg) return;
 
   // Let it grow past mermaid's natural width (up to 1.4×) when there is room,
   // instead of sitting small in the middle of a wide box.
-  const natW = svg.viewBox.baseVal?.width || svg.getBoundingClientRect().width;
-  svg.style.maxWidth = `${Math.round(natW * 1.4)}px`;
-  svg.style.width = '100%';
-  svg.style.height = 'auto';
+  if (svg instanceof SVGSVGElement) {
+    const natW = svg.viewBox.baseVal?.width || svg.getBoundingClientRect().width;
+    svg.style.maxWidth = `${Math.round(natW * 1.4)}px`;
+    svg.style.width = '100%';
+    svg.style.height = 'auto';
+  }
 
   container.classList.add('dv-zoomable');
   container.tabIndex = 0;
   container.setAttribute('role', 'button');
-  container.setAttribute('aria-label', 'Open diagram full screen to zoom and pan');
+  container.setAttribute('aria-label', svg instanceof HTMLImageElement && svg.alt ? `${svg.alt}. Open full screen to zoom and pan` : 'Open diagram full screen to zoom and pan');
 
   const badge = document.createElement('span');
   badge.className = 'dv-badge';
