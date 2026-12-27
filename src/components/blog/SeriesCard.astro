@@ -4,15 +4,17 @@ import type { ResolvedSeries } from '../../lib/blog';
 
 interface Props {
   series: ResolvedSeries;
+  /** cover beside the text instead of above it */
+  wide?: boolean;
 }
-const { series } = Astro.props;
+const { series, wide = false } = Astro.props;
 const cover = series.resolvedParts.find((p) => p.post?.data.cover)?.post?.data.cover;
 const pct = Math.round((series.published / series.parts.length) * 100);
 ---
 
-<article class="group relative rounded-xl border border-border-hover bg-gradient-to-br from-bg-card to-bg overflow-hidden hover:border-accent transition-colors">
-  {cover && <Image src={cover} alt="" widths={[640, 1000, 1600]} sizes="(min-width: 896px) 52rem, 100vw" loading="eager" class="block w-full h-auto" />}
-  <div class="p-6">
+<article class:list={['group relative rounded-xl border border-border-hover bg-gradient-to-br from-bg-card to-bg overflow-hidden hover:border-accent transition-colors', wide && 'md:flex md:items-center']}>
+  {cover && <Image src={cover} alt="" widths={[640, 1000, 1600]} sizes={wide ? '(min-width: 768px) 34rem, 100vw' : '(min-width: 896px) 52rem, 100vw'} loading={wide ? 'lazy' : 'eager'} class:list={['block w-full h-auto', wide && 'md:w-1/2 md:shrink-0 md:ml-6 md:my-6 md:rounded-lg']} />}
+  <div class:list={['p-6', wide && 'md:flex-1 md:min-w-0']}>
   <p class="text-xs font-medium uppercase tracking-wider text-accent mb-2">Series · {series.parts.length} parts</p>
   <h3 class="text-xl font-semibold mb-2">
     <a href={series.url} class="after:absolute after:inset-0 group-hover:text-accent transition-colors">{series.title}</a>
